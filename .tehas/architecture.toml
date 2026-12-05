@@ -1,0 +1,95 @@
+# The architecture test's checks for tehas-polyfill: scope and counts
+# (tehas-standard v3, repository conventions section 4). scripts/architecture.py
+# reads them.
+#
+# Each max is a ratchet: it may only fall, and the pull request that lowers
+# a count lowers its max. A max above 0, or a changed scope, says why.
+
+version = 1
+method = "tehas-standard v3, coding.md and repository.md section 4, the line followed"
+
+# R11: the host's kit. The script counts this repository as one with
+# views since it holds TypeScript; it has none. The polyfills are pi
+# extensions that run in pi's process, and draw nothing in a browser.
+
+[[check]]
+id = "kit-solid-import"
+rule = "R11"
+what = "v3 R11: no Solid import: nothing here draws a page"
+pattern = '''(from|import)\s*\(?\s*["'](solid-js|@solidjs/web)(/[^"']*)?["']|(from|import)\s*\(?\s*["'][^"']*/solid[^/"']*\.js["']'''
+files = ["packages/**/*.ts", "scripts/**/*.ts"]
+comment = "//"
+max = 0
+
+[[check]]
+id = "kit-copy"
+rule = "R11"
+what = "v3 R11: no copy of Solid or the kit"
+pattern = '''(from|import)\s*\(?\s*["'][^"']*/(solid[^/"']*\.js|kit(\.css|\.js|/[^"']*))["']|@import\s+(url\()?["']?[^"')]*kit\.css'''
+files = ["packages/**", "scripts/**"]
+max = 0
+
+[[check]]
+id = "kit-own-fetch"
+rule = "R11"
+what = "v3 R11: no fetch in a page's island or drawing files; there are none, so it counts the polyfills' render modules, which draw text for pi"
+pattern = '\bfetch\s*\('
+files = ["packages/*/render.ts"]
+comment = "//"
+max = 0
+
+[[check]]
+id = "kit-raw-html"
+rule = "R11"
+what = "v3 R11: no innerHTML, outerHTML, insertAdjacentHTML or document.write"
+pattern = '\b(innerHTML|outerHTML|insertAdjacentHTML|document\.write)\b'
+files = ["packages/**/*.ts", "scripts/**/*.ts"]
+comment = "//"
+max = 0
+
+[[check]]
+id = "vendor-unlisted"
+rule = "R11"
+what = "v3 R11: no import from a vendor folder; dependencies come by lockfile"
+pattern = '''(from|import)\s*\(?\s*["'][^"']*/vendor/'''
+files = ["packages/**", "scripts/**"]
+max = 0
+
+# R12: typed sources.
+
+[[check]]
+id = "ts-strict"
+rule = "R12"
+what = "v3 R12: TypeScript strict is never switched off"
+pattern = '''["']?(strict|noImplicitAny|strictNullChecks|noUncheckedIndexedAccess)["']?\s*:\s*false|//\s*@ts-nocheck'''
+files = ["tsconfig*.json", "packages/**/*.ts", "scripts/**/*.ts"]
+max = 0
+
+[[check]]
+id = "ts-escape"
+rule = "R12"
+what = "v3 R12: no TypeScript escape hatch (@ts-ignore, @ts-nocheck, @ts-expect-error, any, {*})"
+pattern = '@ts-(ignore|nocheck|expect-error)|:\s*any\b|\bas\s+any\b|<any>|\{\*\}'
+files = ["packages/**/*.ts", "scripts/**/*.ts"]
+max = 2
+why = "2, both in packages/issue-comments/test/extension.test.ts: its fake of pi types an event handler's argument as any, as pi's own hook signature is not imported there. Test files are outside tsconfig.json's include, so tsc does not check them either. Falls to 0 when the fake takes pi's published event types."
+
+[[check]]
+id = "py-escape"
+rule = "R12"
+what = "v3 R12: no Python escape hatch (# type: ignore, Any); the only Python here is the vendored architecture script"
+pattern = '''#\s*type:\s*ignore|\btyping\.Any\b|from\s+typing\s+import\s+[^\n]*\bAny\b'''
+files = ["**/*.py"]
+max = 0
+
+# R13: pure models. No page has a model; the polyfills' and the tracker's
+# pure modules are counted in their place.
+
+[[check]]
+id = "model-pure"
+rule = "R13"
+what = "v3 R13: the pure modules read no DOM, network, clock or storage: the polyfills' render and types modules, and the tracker's decide and types"
+pattern = '''\b(document|window|localStorage)\b|\bfetch\s*\(|Date\.now|new Date\(\)|from\s*["'](solid-js|@solidjs/web|node:fs|node:child_process)["']'''
+files = ["packages/*/render.ts", "packages/*/types.ts", "scripts/lib/decide.ts", "scripts/lib/types.ts"]
+comment = "//"
+max = 0

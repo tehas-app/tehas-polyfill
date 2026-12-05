@@ -1,0 +1,24 @@
+# How this repository is kept, for the tehas system. Each table has one
+# owner; [standard], [platform], [checks] and [sha256] are
+# scripts/architecture.py's.
+#
+# This repository follows the tehas-standard v3 line: each run of the
+# architecture test resolves the line's latest stamp. Following it is not
+# conformance.
+#
+# [platform] names no typescript: the polyfills are checked with
+# TypeScript 5 (package.json), and v3 allows only 7.x.
+[standard]
+url = "https://github.com/tehas-app/tehas-standard"
+version = "v3"
+
+[platform]
+
+[checks]
+# What this repository vendors from the standard at this version, and
+# each file's sha256 (coding standard v2.1 section 4.3). Written by
+# tehas-standard's tools/dot_tehas.py; never edited by hand.
+profiles = []
+
+[sha256]
+"scripts/architecture.py" = "bca0c4dbc89caa4b644c348b8ba5a80fd1a2599349fc7ccc4f97b4a055f53a87"
