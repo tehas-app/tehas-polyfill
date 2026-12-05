@@ -1,5 +1,11 @@
 # AGENTS.md
 
+This repository follows tehas-standard v3 (`.tehas/tehas.toml`):
+https://github.com/tehas-app/tehas-standard/tree/v3/v3, the v3 line,
+followed: each run of `scripts/architecture.py` resolves its latest
+stamp. Following it is not conformance: no grade has been made, and the
+counts above 0 in `.tehas/architecture.toml` say where the code departs.
+
 Rules for agents working in this repository. Read `README.md` for what is
 here, `PROCESS.md` for how a polyfill is filed, built, used, tracked and
 retired, and `docs/` for the design.
@@ -16,7 +22,8 @@ builds it in and names it in the `tehas.rukas.polyfills` label (PROCESS.md, step
 | `packages/<name>/` | One polyfill per upstream issue, named after its feature |
 | `scripts/` | The capability probe, the upstream tracking, and their tests and fixtures |
 | `docs/` | Specs, plans, and the register of tehas's stand-ins |
-| `.github/workflows/` | CI (`polyfill-tests.yml`) and the upstream tracking (`track.yml`) |
+| `.github/workflows/` | CI (`polyfill-tests.yml`, `architecture.yml`) and the upstream tracking (`track.yml`) |
+| `.tehas/` | The standard this repository follows (`tehas.toml`) and its architecture checks (`architecture.toml`) |
 
 ## Hard rules
 
@@ -42,20 +49,12 @@ fixtures.
 
 ## Coding standard
 
-`.tehas/coding-standard` says which coding standard this repository
-follows: `v1` for now, the code as it is. Coding standard v2 is the tehas
-system's architecture method, ten rules about where knowledge lives,
-not the code style: one owner for each piece of knowledge, outside systems
-behind ports in our own terms, a pure core with effects at the edge, typed
-seams, deep modules, failures handled in the adapter, tests at the
-interface, dependencies pointing inward, contracts changed by expand then
-contract, and small steps that keep behaviour. Each repository adopts it
-in its own time; this one has not yet, and nothing here enforces it.
-
-When this repository adopts it, `scripts/architecture.py` and
-`scripts/architecture_test.py` come in unchanged from the other tehas
-repositories. The script is the same file in all of them and changes in
-all of them together, never in one copy.
+`.tehas/tehas.toml` names the standard this repository follows, tehas-standard
+v3, and `.tehas/architecture.toml` holds its architecture checks.
+`scripts/architecture.py` runs them, in CI on every pull request
+(`architecture.yml`). It is vendored byte for byte from tehas-standard and
+pinned by its sha256 in `.tehas/tehas.toml`: never edit it here. It moves with
+`tools/dot_tehas.py sync --version v3` from tehas-standard.
 
 ## Style
 
