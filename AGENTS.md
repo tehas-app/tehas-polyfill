@@ -1,7 +1,7 @@
 # AGENTS.md
 
-This repository follows tehas-standard v3 (`.tehas/tehas.toml`):
-https://github.com/tehas-app/tehas-standard/tree/v3/v3, the v3 line,
+This repository follows tehas-standard std4 (`.tehas/tehas.toml`):
+https://github.com/tehas-app/tehas-standard/tree/std4/std4, the std4 line,
 followed: each run of `scripts/architecture.py` resolves its latest
 stamp. Following it is not conformance: no grade has been made, and the
 counts above 0 in `.tehas/architecture.toml` say where the code departs.
@@ -50,11 +50,11 @@ fixtures.
 ## Coding standard
 
 `.tehas/tehas.toml` names the standard this repository follows, tehas-standard
-v3, and `.tehas/architecture.toml` holds its architecture checks.
+std4, and `.tehas/architecture.toml` holds its architecture checks.
 `scripts/architecture.py` runs them, in CI on every pull request
 (`architecture.yml`). It is vendored byte for byte from tehas-standard and
 pinned by its sha256 in `.tehas/tehas.toml`: never edit it here. It moves with
-`tools/dot_tehas.py sync --version v3` from tehas-standard.
+`tools/dot_tehas.py sync --version std4` from tehas-standard.
 
 ## Style
 
