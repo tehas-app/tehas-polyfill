@@ -1,5 +1,9 @@
 # Plan: issue-comments polyfill, and the tracking workflow
 
+Kind: reference
+
+Status: built in v0.1.0.
+
 **Goal:** ship `packages/issue-comments` (a pi extension that turns the host's `comments.json` into one injected message) and `.github/workflows/track.yml` (PROCESS.md step 6), tested, so `v0.1.0` can be tagged.
 **Spec:** docs/specs/2026-11-04-issue-comments-polyfill.md, S1..S9. S2..S7 are the contract; **S9 holds the exact reason strings, regexes, block and cap definition, and every type shape** — read it before writing code.
 

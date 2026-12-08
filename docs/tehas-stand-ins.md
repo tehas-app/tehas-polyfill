@@ -9,6 +9,8 @@ statuses: [open, superseded, built, native, declined]
 gate: none
 ---
 
+Kind: reference
+
 # tehas stand-ins
 
 The polyfill-style functions tehas carries today for pi-rukas features and defects no pi-rukas

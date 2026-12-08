@@ -1,3 +1,9 @@
+# Rulings: the issue-comments polyfill plan
+
+Kind: reference
+
+Status: built in v0.1.0, the release the plan this file records was built into.
+
 - Ruling: work on the session branch superlite/sessions/issue-comments-polyfill in this checkout, not a separate feature worktree - nothing else is in flight in this fresh repo - cost: a collision if another feature starts here
 - Ruling: accept haiku for T9 and the 2-component NOTEs on T4 and T9 - forge.ts and index.ts are thin wiring over interfaces T2, T3, T7 and T8 already specify - cost: one fixer-sonnet round if a seam goes wrong
 - start 330c30a

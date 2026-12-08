@@ -6,6 +6,8 @@ snapshot_date: 2026-11-04
 gate: none
 ---
 
+Kind: reference
+
 # What tehas keys on instead of a pin
 
 The detail behind [docs/tehas-stand-ins.md](tehas-stand-ins.md): what tehas pins, how each pin is
