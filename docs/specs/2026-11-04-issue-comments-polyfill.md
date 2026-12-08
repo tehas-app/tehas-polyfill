@@ -1,5 +1,9 @@
 # Spec: issue-comments polyfill, and the tracking workflow
 
+Kind: reference
+
+Status: built in v0.1.0.
+
 Sources, in full: [trail-openers/pi-rukas#2020](https://github.com/trail-openers/pi-rukas/issues/2020) (the behaviour and the blob format), [tehas-app/tehas-polyfill#2](https://github.com/tehas-app/tehas-polyfill/issues/2) (the extension), [tehas-app/tehas-polyfill#1](https://github.com/tehas-app/tehas-polyfill/issues/1) (the tracking workflow), [PROCESS.md](../../PROCESS.md) (steps 4, 5, 6). Done = every requirement below is built and tested.
 
 ## S1 The package (`packages/issue-comments/`)
