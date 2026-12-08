@@ -27,7 +27,8 @@ rule = "R11"
 what = "v3 R11: no copy of Solid or the kit"
 pattern = '''(from|import)\s*\(?\s*["'][^"']*/(solid[^/"']*\.js|kit(\.css|\.js|/[^"']*))["']|@import\s+(url\()?["']?[^"')]*kit\.css'''
 files = ["packages/**", "scripts/**"]
-max = 0
+max = 1
+why = "std4, 2026-12-08: the vendored scripts/architecture_test.py, taken byte for byte from the standard at the std4 move, holds one fixture line that imports ./kit/k.js; it is the standard's test data, not a copy of the kit"
 
 [[check]]
 id = "kit-own-fetch"
