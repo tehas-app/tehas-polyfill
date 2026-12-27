@@ -14,6 +14,8 @@ pin for this store today; tehas-app/tehas-polyfill#3 records what it does instea
 - `track.yml` - the tracker runs before the live probe. The probe fails by design when a release
   lists a feature whose record still says active, and that failure stopped the tracker from
   proposing the record's update.
+- `packages/issue-comments`: state `released`, `until` `v0.14.100`. pi-rukas ships `issueComments`
+  from that release, so the package is needed only on an older pi-rukas. Its removal is #18.
 - `packages/project-knowledge`: new. A pi extension that asks a project knowledge source the host
   names for a short block of hypotheses, once per child session, and injects it as one message.
   One try within a time limit; any failure gives no block and one line. Upstream pending (the
