@@ -1,6 +1,7 @@
 # Changelog
 
-Versions are tagged (`v0.1.0`) and carry every package in this repository. tehas keeps no version
+A version is named by its tag (`v0.1.0`) and carries every package in this repository. No tag and no
+release exists yet: `v0.1.0` below is the version in `package.json`. tehas keeps no version
 pin for this store today; tehas-app/tehas-polyfill#3 records what it does instead.
 
 ## Unreleased
@@ -24,6 +25,8 @@ pin for this store today; tehas-app/tehas-polyfill#3 records what it does instea
   keeps no pin for this repository; an image carries a polyfill only when its operator builds it
   in and names it in the `tehas.rukas.polyfills` label, which tehas reads (since v0.25.0).
   Retirement follows the pi-rukas release that ships the feature, with no pin to move (#6).
+- `PROCESS.md` - step 5 names the line tehas follows as its `host/versions.env` has it,
+  `PI_RUKAS_FOLLOW=release:1.0`, the newest tag of the pi-rukas 1.0 line.
 
 ## v0.1.0
 
