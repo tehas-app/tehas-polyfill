@@ -8,7 +8,8 @@ pi extensions that give tehas a pi-rukas feature before a pi-rukas release ships
 
 | Name | Upstream | Feature | State |
 | ---- | -------- | ------- | ----- |
-| issue-comments | trail-openers/pi-rukas#2020 | `issueComments` | active |
+| issue-comments | trail-openers/pi-rukas#2020 | `issueComments` | released |
+| project-knowledge | pending | `projectKnowledge` | active |
 
 This table lists packages that ship in this repository. The stand-ins tehas carries for features no
 pi-rukas release has yet are inventoried in the canonical register,
