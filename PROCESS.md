@@ -62,7 +62,7 @@ packages/<name>/
 
 ## 5. Use it
 
-tehas does not install polyfills. It keeps no version pin for this repository: there is no `TEHAS_POLYFILL_VERSION`, and its only pin file, `host/versions.env`, follows pi-rukas by its newest tag (`PI_RUKAS_FOLLOW=release:0`) and names this repository nowhere. `host/sandbox/build.sh` installs no package from here and writes no `tehas.rukas.polyfills` label. See [docs/tehas-pin-reality.md](docs/tehas-pin-reality.md).
+tehas does not install polyfills. It keeps no version pin for this repository: there is no `TEHAS_POLYFILL_VERSION`, and its only pin file, `host/versions.env`, follows pi-rukas by the newest tag of its 1.0 line (`PI_RUKAS_FOLLOW=release:1.0`) and names this repository nowhere. `host/sandbox/build.sh` installs no package from here and writes no `tehas.rukas.polyfills` label. See [docs/tehas-pin-reality.md](docs/tehas-pin-reality.md).
 
 A polyfill reaches a cycle only through a sandbox image built to carry it, by the operator of that host:
 
